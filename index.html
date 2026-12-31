@@ -1,28 +1,61 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><title>แผลกดทับ Burn</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<meta name="theme-color" content="#2422c9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="แผลกดทับ Burn">
+<html lang="th"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2422c9">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="แผลกดทับ Burn">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
-<script>
-const APP = 'https://claude.ai/artifact/4rrXjHLdSJeeZKSxR7uWYR';
-// เปิดจากไอคอนบนหน้าจอโฮม: ไปที่แอปทันที
-if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace(APP);
-</script>
+<title>เฝ้าระวังแผลกดทับผู้ป่วยแผลไหม้</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;font:17px/1.6 "IBM Plex Sans Thai",Sarabun,Thonburi,sans-serif;color:#11163f;background:radial-gradient(60vmax 50vmax at 100% 100%,#8ff0dc,transparent 70%),#dff1ff}
-header{background:linear-gradient(100deg,#2422c9,#2b48f0 55%,#1478e8);color:#fff;padding:28px 20px 80px;text-align:center}h1{font-size:27px;line-height:1.35;margin:0}
-main{max-width:520px;margin:-56px auto 0;padding:0 16px 40px}.k{background:#fff;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 6px 22px #2b2fe01c}
-img{display:block;width:120px;border-radius:27px;margin:0 auto 14px}a.b,button{display:block;width:100%;text-align:center;font:inherit;font-weight:600;padding:12px;border-radius:10px;border:0;background:#2b2fe0;color:#fff;text-decoration:none;margin-top:10px;cursor:pointer}button{background:#d9ff57;color:#11163f}
-h2{font-size:19px;margin:0 0 6px}ol{margin:0;padding-inline-start:22px}p{margin:0}.m{font-size:15px;color:#4b5279}:focus-visible{outline:3px solid #ff7a2f;outline-offset:2px}
+:root{color-scheme:light dark;--bg:light-dark(#dff1ff,#080c2b);--card:light-dark(#fff,#131a45);--ink:light-dark(#11163f,#eef1ff);--mut:light-dark(#4b5279,#aab3e0);--line:light-dark(#cfd8f3,#303a78);
+--pri:light-dark(#2b2fe0,#4a55ff);--deep:light-dark(#2b2fe0,#9fc4ff);--soft:light-dark(#e8f0ff,#1c2560);--field:light-dark(#fff,#0e1438);--hot:light-dark(#c01f2e,#ff8f8a);--lime:#d9ff57;
+--l1:light-dark(#c9f5e6,#14533f);--l2:light-dark(#ffe08a,#5f4a0c);--l3:light-dark(#ffc3ad,#7a3420);--l4:#c8321a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",Sarabun,sans-serif;overflow-x:clip;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(55vmax 45vmax at 104% 34%,light-dark(#8ff0dc,#0b6d78),transparent 70%),radial-gradient(60vmax 50vmax at -8% 62%,light-dark(#a9c3ff,#2a2bb0),transparent 70%),radial-gradient(45vmax 36vmax at 78% 108%,light-dark(#ffd0e6,#6a1f66),transparent 70%),var(--bg)}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(25px,4vw,36px)}h2{font-size:22px}h3{font-size:18px}p{margin:0}
+.w{max-width:1160px;margin:auto;padding-inline:16px}
+header{color:#fff;padding:26px 0 74px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 240' preserveAspectRatio='none'%3E%3Cpath d='M620 0C760 90 900 20 1200 130V0Z' fill='%2300c2ff' fill-opacity='.5'/%3E%3Cpath d='M860 0C940 60 1050 30 1200 78V0Z' fill='%2355f0cf' fill-opacity='.75'/%3E%3Cpath d='M0 170C220 110 420 230 700 175S1050 130 1200 180V240H0Z' fill='%231a1ba8' fill-opacity='.55'/%3E%3C/svg%3E") center/100% 100%,linear-gradient(100deg,#2422c9,#2b48f0 55%,#1478e8)}
+header .w{display:grid;gap:16px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpi b{display:block;font:600 30px/1.2 Anuphan,sans-serif}.kpi span{font-size:14px;color:#fff;display:block;line-height:1.4}
+main.w{margin-top:-64px;padding-block:0 110px}main>*{position:relative}
+#app{background:none}#app>.row:first-child,#app>.link:first-child{margin-bottom:10px}
+label.btn{display:inline-flex;align-items:center}
+button,.btn{font:inherit;font-weight:500;line-height:1.35;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--deep)}button.pri{background:var(--pri);border-color:var(--pri);color:#fff}button.warn{color:var(--hot)}button.link{border:0;background:none;padding:8px 0;color:var(--deep);text-decoration:underline}
+button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+:focus-visible{outline:3px solid #ff7a2f;outline-offset:2px}
+input,select,textarea{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+textarea{line-height:1.65}input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--pri)}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);align-content:start}label.f>*{font-size:16px;color:var(--ink)}
+.c{display:flex;gap:10px;padding:9px 0;cursor:pointer;align-items:flex-start}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-inline-start:32px}.subs .c{padding:7px 0}
+.g.pi{grid-template-columns:minmax(0,1.6fr) 1fr 1fr}
+.dxs .subs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.g2{display:grid;gap:4px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}.mut{color:var(--mut);font-size:14px}.hot{color:var(--hot);font-weight:600}
+section,.sheet{background:var(--card);border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 6px 22px light-dark(#2b2fe01c,#0006)}section>h2+*{margin-top:12px}
+section.rose{background:light-dark(#ffe3e3,#4b2230)}.rose .src{border-color:light-dark(#e0a9ad,#8d5361)}
+.tag{display:inline-block;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:500;background:var(--l1)}.rec{font-size:13px;padding:0 7px}.l2{background:var(--l2)}.l3{background:var(--l3)}.l4{background:var(--l4);color:#fff}
+.src{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap}
+.p{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.2fr) 210px;gap:8px 20px;padding:16px 20px;margin-top:12px;border-radius:18px;background:var(--card);box-shadow:0 6px 22px light-dark(#2b2fe01c,#0006);align-items:center}
+.p h3 button{font:inherit;padding:0;border:0;background:none;color:var(--deep);min-height:44px;text-align:start}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px}.note ul{margin:6px 0 0;padding-inline-start:20px}
+.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.map svg{width:100%;height:auto;max-height:560px;background:var(--soft);border-radius:12px;display:block}
+.dot{cursor:pointer}.dot circle.v{stroke:#fff;stroke-width:1.5}.dot:focus-visible{outline:none}.dot:focus-visible circle.v{stroke:#ff7a2f;stroke-width:4}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font-size:14px;padding:6px 10px}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px;border:1px solid var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:15px}td,th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap;font-weight:400}th.name{text-align:start;position:sticky;inset-inline-start:0;background:var(--card);white-space:normal;width:190px;min-width:130px}td.x{background:var(--l2)}td.y{background:var(--l3)}td.z{background:var(--l4);color:#fff}thead button{font-size:14px;line-height:1.35;padding:5px 9px}
+.bar{position:fixed!important;inset:auto 0 0;background:#1a1ba8;color:#fff;padding:10px 0;z-index:5}.bar .w{display:flex;gap:12px;align-items:center;justify-content:space-between}.bar b{display:block;line-height:1.35}.bar span{font-size:14px;color:#dfe5ff;display:block;line-height:1.35}.bar button{flex:none;background:var(--lime);color:#11163f;border:0;font-weight:600;padding-inline:24px}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#11163f;color:#fff;padding:10px 18px;border-radius:8px;z-index:9;max-width:92vw}#toast:empty{display:none}
+.empty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--soft);border-radius:14px;padding:24px}.empty svg{width:100%;max-height:360px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{color:var(--mut)}dd{margin:0}
+@media(max-width:760px){.p{grid-template-columns:1fr 1fr}.p>:first-child,.p>:last-child{grid-column:1/-1}.map,.empty{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:1fr 1fr}th.name{width:36vw}}
 </style></head><body>
-<header><h1>เฝ้าระวังแผลกดทับผู้ป่วยแผลไหม้</h1></header>
-<main><div class="k"><img src="icon-192.png" alt="ไอคอนแอป แผนภาพจุดเสี่ยงบนร่างกาย"><button id="in" hidden>ติดตั้งบนเครื่องนี้</button><a class="b" href="https://claude.ai/artifact/4rrXjHLdSJeeZKSxR7uWYR">เปิดแอป</a></div>
-<div class="k"><h2>Android (Chrome)</h2><ol><li>แตะ “ติดตั้งบนเครื่องนี้” ถ้ามีปุ่ม</li><li>ถ้าไม่มี แตะเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”</li></ol></div>
-<div class="k"><h2>iPhone (Safari)</h2><ol><li>แตะปุ่มแชร์</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม” แล้วแตะ “เพิ่ม”</li></ol></div>
-<p class="m">ครั้งแรกที่เปิดอาจต้องลงชื่อเข้าใช้ Claude หน้านี้ไม่เก็บข้อมูลผู้ป่วย</p></main>
-<script>
-{ let ev; const b = document.getElementById('in');
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; b.hidden = false; });
-b.addEventListener('click', () => { ev?.prompt(); b.hidden = true; });
-addEventListener('appinstalled', () => { b.hidden = true; }); }
-</script></body></html>
+<header><div class="w"><h1>เฝ้าระวังแผลกดทับผู้ป่วยแผลไหม้</h1><div class="kpi" id="kpi"></div></div></header>
+<main class="w" id="app"><p>กำลังโหลดข้อมูล…</p></main><div id="toast" role="status"></div>
+<script src="local.js"></script><script src="logic.js"></script><script src="app.js"></script>
+</body></html>
